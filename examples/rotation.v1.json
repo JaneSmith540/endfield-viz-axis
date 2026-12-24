@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "fps": 60,
+  "steps": [
+    { "id": "a1", "frame": 0,   "lane": 0, "label": "起手",   "key": "1" },
+    { "id": "b1", "frame": 90,  "lane": 1, "label": "蓄力",   "key": "2" },
+    { "id": "c1", "frame": 180, "lane": 2, "label": "连携",   "key": "E" },
+    { "id": "a2", "frame": 270, "lane": 0, "label": "战技",   "key": "1" },
+    { "id": "d1", "frame": 360, "lane": 3, "label": "增幅",   "key": "4" },
+    { "id": "b2", "frame": 450, "lane": 1, "label": "战技",   "key": "2" },
+    { "id": "c2", "frame": 540, "lane": 2, "label": "连携",   "key": "E" },
+    { "id": "a3", "frame": 600, "lane": 0, "label": "终结技", "key": "Q" }
+  ]
+}

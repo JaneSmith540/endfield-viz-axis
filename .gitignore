@@ -1,0 +1,23 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+
+**/bin/
+**/obj/
+*.user
+*.suo
+*.WebView2/
+.vs/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# 本机调研资料和私有样例
+/evidence/
+/local/

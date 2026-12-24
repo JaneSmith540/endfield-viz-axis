@@ -1,0 +1,114 @@
+:root {
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #1e2426;
+  background: #f2f3ef;
+  --line: #e0e3dd;
+  --accent: #dbfb5a;
+}
+* { box-sizing: border-box; }
+body, h1, p { margin: 0; }
+header, .brand, .controls, footer, .lane, button, .ruler {
+  display: flex;
+  align-items: center;
+}
+header, footer, .ruler { justify-content: space-between; }
+header {
+  padding: 0 5%;
+  height: 64px;
+  color: white;
+  background: #1e2426;
+}
+.brand { gap: 16px; font-weight: 700; }
+.brand span {
+  width: 21px;
+  height: 22px;
+  transform: skew(-21deg);
+  border-inline: 8px solid var(--accent);
+}
+small, b, .eyebrow, output, kbd, .ruler { font-family: Consolas, monospace; }
+header small { color: #ced4cf; letter-spacing: 2px; }
+main { width: min(90%, 1200px); margin: clamp(28px, 6vh, 72px) auto; }
+.eyebrow { font-size: 13px; letter-spacing: 1px; font-weight: bold; }
+.eyebrow::before { content: ""; border-left: 20px solid #bad638; margin-right: 9px; }
+h1 { font-size: clamp(26px, 3vw, 36px); margin: 6px 0; }
+p, footer, .ruler, output small { color: #656e6a; font-size: 14px; }
+section {
+  margin-top: 28px;
+  border: 1px solid #d9dcd5;
+  border-radius: 12px;
+  background: white;
+  overflow: hidden;
+}
+.controls { gap: 10px; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+button {
+  background: white;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 8px;
+  padding: 9px 16px;
+  color: inherit;
+}
+button:hover { filter: brightness(.94); }
+button:focus-visible { outline: 3px solid #4264cc; outline-offset: 3px; }
+.play { background: #22292b; color: white; }
+.play span { width: 16px; color: var(--accent); }
+.reset { border: 1px solid var(--line); }
+output { margin-left: auto; font-size: 22px; font-weight: bold; }
+.scroll { overflow-x: auto; }
+.grid { position: relative; min-width: 710px; padding-right: 24px; --labels: 116px; }
+.ruler { margin-left: var(--labels); height: 44px; font-size: 12px; }
+.ruler span { width: 0; text-indent: -7px; white-space: nowrap; }
+.lane { border-top: 1px solid var(--line); height: 76px; }
+[data-lane="0"] { --tint: #e3f8a1; }
+[data-lane="1"] { --tint: #c8e2ff; }
+[data-lane="2"] { --tint: #ded4ff; }
+[data-lane="3"] { --tint: #ffd6ae; }
+.lane strong { width: var(--labels); font-size: 14px; text-align: center; }
+.lane strong::before { content: ""; border-left: 6px solid var(--tint); margin-right: 9px; }
+.track {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  border-right: 1px solid var(--line);
+}
+.track button { position: absolute; top: 50%; transform: translateY(-50%); background: var(--tint); padding: 9px 12px; }
+.track button[aria-current="true"] { box-shadow: inset 0 0 0 2px #232b2b; }
+kbd { text-align: center; line-height: 25px; width: 25px; border-radius: 4px; background: #ffffffb3; }
+.cursorLayer { position: absolute; inset: 36px 24px 0 var(--labels); pointer-events: none; }
+.cursorLayer i { position: absolute; height: 100%; width: 2px; background: #26302f; }
+.cursorLayer i::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  border: 5px solid transparent;
+  border-top: 8px solid #26302f;
+}
+footer { border-top: 1px solid var(--line); padding: 15px 22px; font-size: 13px; }
+@media (max-width: 920px), (max-height: 740px) {
+  .grid { --labels: 92px; }
+  .track button { padding: 6px 9px; font-size: 13px; }
+}
+@media (max-height: 740px) {
+  header { height: 46px; }
+  main { margin: 20px auto; }
+  .eyebrow { display: none; }
+  h1, p { display: inline-block; }
+  h1 { margin: 0 16px 0 0; font-size: 23px; }
+  section { margin-top: 12px; }
+  .controls, footer { padding: 9px 16px; }
+  .ruler { height: 34px; }
+  .cursorLayer { top: 28px; }
+  .lane { height: clamp(49px, 11vh, 74px); }
+}
+@media (max-width: 600px) {
+  header small { display: none; }
+  .controls, footer { padding: 14px 10px; font-size: 12px; }
+  .controls button { padding: 8px 10px; }
+  output { font-size: 16px; }
+  output small { font-size: 12px; }
+}

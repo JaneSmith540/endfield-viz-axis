@@ -1,0 +1,10 @@
+name: 问题反馈
+description: 报告排轴器中的问题
+title: "[Bug] "
+body:
+  - type: textarea
+    attributes:
+      label: 问题描述
+      placeholder: 如何复现？预期和实际结果是什么？
+    validations:
+      required: true
