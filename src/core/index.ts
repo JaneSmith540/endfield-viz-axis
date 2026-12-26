@@ -12,6 +12,16 @@ export type Rotation = {
   steps: Step[]
 }
 
+export type Playback = {
+  rotation: Rotation
+  setRotation: (rotation: Rotation) => void
+  frame: number
+  end: number
+  playing: boolean
+  toggle: () => void
+  seek: (frame: number) => void
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
@@ -20,7 +30,7 @@ function isText(value: unknown): value is string {
   return typeof value === 'string' && value.trim() !== ''
 }
 
-function normalize(value: unknown): Rotation {
+export function normalize(value: unknown): Rotation {
   if (!isRecord(value) || value.version !== 1) {
     throw new Error('仅支持 version 为 1 的排轴文件')
   }

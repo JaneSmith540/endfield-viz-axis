@@ -1,18 +1,16 @@
-import type { Rotation } from '../../core'
-import { usePlayback } from './usePlayback'
+import type { Playback } from '../../core'
 
-export function Timeline({ rotation }: { rotation: Rotation }) {
+export function Timeline({ playback }: { playback: Playback }) {
+  const { rotation, frame, end, playing, seek, toggle } = playback
   const { steps, fps } = rotation
-  const seconds = Math.ceil((steps.at(-1)?.frame ?? 0) / fps) + 2
-  const end = seconds * fps
-  const { frame, playing, seek, toggle } = usePlayback(fps, end)
+  const seconds = end / fps
   const current = steps.findLast(step => step.frame <= frame)
   const position = (at: number) => (at / end * 100) + '%'
 
   return (
     <section aria-label="示例轴预览">
       <div className="controls">
-        <button className="play" onClick={toggle}>
+        <button className="play" disabled={!steps.length} onClick={toggle}>
           <span aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span>
           {playing ? '暂停' : frame === end ? '重播' : '播放'}
         </button>
