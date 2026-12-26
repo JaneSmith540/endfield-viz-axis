@@ -1,22 +1,20 @@
-import type { Rotation } from '../../core'
-import { usePlayback } from './usePlayback'
+import type { Playback } from '../../core'
 
-export function Timeline({ rotation }: { rotation: Rotation }) {
+export function Timeline({ playback }: { playback: Playback }) {
+  const { rotation, frame, end, playing, send } = playback
   const { steps, fps } = rotation
-  const seconds = Math.ceil((steps.at(-1)?.frame ?? 0) / fps) + 2
-  const end = seconds * fps
-  const { frame, playing, seek, toggle } = usePlayback(fps, end)
-  const current = steps.findLast(step => step.frame <= frame)
+  const seconds = end / fps
+  const currentFrame = steps.findLast(step => step.frame <= frame)?.frame
   const position = (at: number) => (at / end * 100) + '%'
 
   return (
     <section aria-label="示例轴预览">
       <div className="controls">
-        <button className="play" onClick={toggle}>
+        <button className="play" disabled={!steps.length} onClick={() => send(playing ? 'pause' : 'play')}>
           <span aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span>
           {playing ? '暂停' : frame === end ? '重播' : '播放'}
         </button>
-        <button className="reset" onClick={() => seek(0)}>重置</button>
+        <button className="reset" onClick={() => send('reset')}>重置</button>
         <output>{(frame / fps).toFixed(2)} <small>/ {seconds.toFixed(2)} s</small></output>
       </div>
       <div className="scroll">
@@ -32,9 +30,9 @@ export function Timeline({ rotation }: { rotation: Rotation }) {
                   <button
                     key={step.id}
                     style={{ left: position(step.frame) }}
-                    aria-current={step === current}
+                    aria-current={step.frame === currentFrame}
                     title={'定位到第 ' + step.frame + ' 帧'}
-                    onClick={() => seek(step.frame)}
+                    onClick={() => send({ seek: step.frame })}
                   >
                     <kbd>{step.key}</kbd>{step.label}
                   </button>

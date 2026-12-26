@@ -12,6 +12,17 @@ export type Rotation = {
   steps: Step[]
 }
 
+export type PlaybackCommand = 'play' | 'pause' | 'reset' | 'previous' | 'next' | { seek: number }
+
+export type Playback = {
+  rotation: Rotation
+  frame: number
+  end: number
+  playing: boolean
+  send: (command: PlaybackCommand) => void
+  setRotation: (rotation: Rotation) => void
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
@@ -20,7 +31,7 @@ function isText(value: unknown): value is string {
   return typeof value === 'string' && value.trim() !== ''
 }
 
-function normalize(value: unknown): Rotation {
+export function normalizeRotation(value: unknown): Rotation {
   if (!isRecord(value) || value.version !== 1) {
     throw new Error('仅支持 version 为 1 的排轴文件')
   }
@@ -58,9 +69,9 @@ export function parseRotation(text: string): Rotation {
   } catch {
     throw new Error('排轴文件不是有效的 JSON')
   }
-  return normalize(value)
+  return normalizeRotation(value)
 }
 
 export function serializeRotation(rotation: Rotation): string {
-  return JSON.stringify(normalize(rotation), null, 2)
+  return JSON.stringify(normalizeRotation(rotation), null, 2)
 }
