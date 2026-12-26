@@ -25,6 +25,6 @@ npm.cmd run check    # 单元测试、类型检查和前端构建
 | [examples](examples/) | 虚构的示例轴 |
 | [tests](tests/) | 单元测试 |
 
-[设计与计划](docs/design.md) · [Apache-2.0](LICENSE)
+[功能范围](docs/features.md) · [调研](docs/research.md) · [技术设计](docs/design.md) · [Apache-2.0](LICENSE)
 
 非官方项目，与游戏发行方无关。请遵守游戏规则，使用第三方工具可能存在账号风险。
