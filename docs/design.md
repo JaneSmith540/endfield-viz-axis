@@ -19,4 +19,4 @@ Windows 版由 WinForms 和 WebView2 加载本地页面。主窗口与[悬浮条
 
 读写时只保留以上字段。新版本需明确转换规则。
 
-功能优先级见[首版范围](features.md)。
+详见[功能范围](features.md)。
