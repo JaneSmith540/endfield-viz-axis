@@ -32,7 +32,7 @@ export function Timeline({ rotation }: { rotation: Rotation }) {
                   <button
                     key={step.id}
                     style={{ left: position(step.frame) }}
-                    aria-current={step === current}
+                    aria-current={step.frame === current?.frame}
                     title={'定位到第 ' + step.frame + ' 帧'}
                     onClick={() => seek(step.frame)}
                   >
